@@ -1,33 +1,9 @@
-import os
-import csv
 import helper
 import json
 
-def load_data():
-    """
-    Load the training data from the CSV file data.csv.
-    Returns a list of tuples containing mileage and price.
-    """
-    data = []
-    if not os.path.exists('data.csv'):
-        print("The file data.csv does not exist.")
-        return data
-    try: 
-        with open("data.csv", 'r') as f:
-            reader = csv.reader(f)
-            for row in reader:
-                try:
-                    mileage = float(row[0])
-                    price= float(row[1])
-                    data.append((mileage, price))
-                except ValueError:
-                    print(f"Skipping invalid row: {row}")
-    except Exception as e:
-        print(f"An error occurred while loading data: {e}")
-    return data
 
 def main():
-    data = load_data()
+    data = helper.load_data()
     if not data:
         print("No valid data to train on.")
         return

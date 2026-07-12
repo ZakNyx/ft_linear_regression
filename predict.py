@@ -1,29 +1,4 @@
-import json
-import os
-
-def load_theta():
-    """
-    Load the theta values from the JSON file theta.json."""
-    if not os.path.exists('theta.json'):
-        return 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
-    try:
-        with open('theta.json' , 'r') as f:
-            theta = json.load(f)
-
-            theta0 = theta.get('theta0', 0.0)
-            theta1 = theta.get('theta1', 0.0)
-
-            min_mileage = theta.get('min_mileage', 0.0)
-            max_mileage = theta.get('max_mileage', 0.0)
-
-            min_price = theta.get('min_price', 0.0)
-            max_price = theta.get('max_price', 0.0)
-
-            return theta0, theta1, min_mileage, max_mileage, min_price, max_price
-
-    except Exception as e:
-        print(f"Error loading theta values: {e}")
-        return 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+import helper 
 
 def predict_price(theta0, theta1, mileage):
     """
@@ -42,7 +17,7 @@ def normalize_mileage(min_mileage, max_mileage, mileage):
 def main(): 
     """ 
     Main function to load theta values, get mileage input from user, normalize it, and predict the price of the car."""
-    theta0 , theta1, min_mileage, max_mileage, min_price, max_price = load_theta()
+    theta0 , theta1, min_mileage, max_mileage, min_price, max_price = helper.load_theta()
 
     # Prompt to get mileage from user
     try:

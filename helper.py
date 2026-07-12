@@ -1,10 +1,65 @@
+import json
+import csv
+import os
+
+def load_theta():
+    """
+    Load the theta values from the JSON file theta.json."""
+    if not os.path.exists('theta.json'):
+        return 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+    try:
+        with open('theta.json' , 'r') as f:
+            theta = json.load(f)
+
+            theta0 = theta.get('theta0', 0.0)
+            theta1 = theta.get('theta1', 0.0)
+
+            min_mileage = theta.get('min_mileage', 0.0)
+            max_mileage = theta.get('max_mileage', 0.0)
+
+            min_price = theta.get('min_price', 0.0)
+            max_price = theta.get('max_price', 0.0)
+
+            return theta0, theta1, min_mileage, max_mileage, min_price, max_price
+
+    except Exception as e:
+        print(f"Error loading theta values: {e}")
+        return 0.0, 0.0, 0.0, 0.0, 0.0, 0.0
+
+
+def load_data():
+    """
+    Load the training data from the CSV file data.csv.
+    Returns a list of tuples containing mileage and price.
+    """
+    data = []
+    if not os.path.exists('data.csv'):
+        print("The file data.csv does not exist.")
+        return data
+    try: 
+        with open("data.csv", 'r') as f:
+            reader = csv.reader(f)
+            for row in reader:
+                try:
+                    mileage = float(row[0])
+                    price= float(row[1])
+                    data.append((mileage, price))
+                except ValueError:
+                    print(f"Skipping invalid row: {row}")
+    except Exception as e:
+        print(f"An error occurred while loading data: {e}")
+    return data
+
+
 def get_min (data) :
     """Get the minimum mileage and price from the data."""
+    if not data:
+        return 0.0, 0.0
 
     min_mileage = float('inf')
-    min_price  = float('inf')
+    min_price = float('inf')
 
-    for mileage, price in data: 
+    for mileage, price in data:
         if mileage < min_mileage:
             min_mileage = mileage
         if price < min_price:
@@ -13,11 +68,13 @@ def get_min (data) :
 
 def get_max (data) :
     """Get the maximum mileage and price from the data."""
+    if not data:
+        return 0.0, 0.0
 
     max_mileage = float('-inf')
     max_price  = float('-inf')
 
-    for mileage, price in data: 
+    for mileage, price in data:
         if mileage > max_mileage:
             max_mileage = mileage
         if price > max_price:
